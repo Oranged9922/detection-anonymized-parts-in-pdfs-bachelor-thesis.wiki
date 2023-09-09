@@ -5,27 +5,59 @@ This document outlines how to interact with the Analyzer API and its associated 
 
 #### API Endpoints
 
-- **Analyze Document**
-  - **Method:** POST
-  - **Endpoint:** `/analyze`
-  - **Request Body:** JSON object with `FileLocation` and `ReturnImages` properties.
-  - **Response:** JSON object containing analysis results.
-  - **Usage:**
-    ```csharp
-    var request = new HttpRequestMessage(HttpMethod.Post, "/analyze");
-    request.Content = new StringContent(JsonConvert.SerializeObject(new AnalyzeDocumentRequest("path/to/file", true)), Encoding.UTF8, "application/json");
-    ```
+---
+
+### 1. Analyze Document
+
+#### Method
+- **HTTP Method:** POST
+- **Endpoint:** `/analyze`
+
+#### Request
+- **Request Object: `AnalyzeDocumentRequest`**
+  - `FileLocation`: Path to the file you want to analyze (String)
+  - `ReturnImages`: Whether to return images or not (Boolean, default `false`)
   
-- **Get Results**
-  - **Method:** GET
-  - **Endpoint:** `/results`
-  - **Request Body:** JSON object with `DocumentId`.
-  - **Response:** JSON object with pages and images.
-  - **Usage:**
-    ```csharp
-    var request = new HttpRequestMessage(HttpMethod.Get, "/results");
-    request.Content = new StringContent(JsonConvert.SerializeObject(new GetDocumentPagesRequest("documentId")), Encoding.UTF8, "application/json");
-    ```
+#### Example Request
+```csharp
+var request = new HttpRequestMessage(HttpMethod.Post, "/analyze");
+request.Content = new StringContent(JsonConvert.SerializeObject(new AnalyzeDocumentRequest("/path/to/file", true)), Encoding.UTF8, "application/json");
+```
+
+#### Response
+- **Response Object: `AnalyzeDocumentResponse`**
+  - `DocumentId`: Unique identifier for the document (GUID)
+  - `Url`: URL where the document is stored
+  - `ContainsAnonymizedData`: Boolean indicating if the document contains anonymized data
+  - `AnonymizedPercentage`: Float representing the percentage of anonymized data
+  - `PageCount`: Integer showing the number of pages in the document
+  - `AnonymizedPercentagePerPage`: Dictionary mapping page numbers to anonymization percentage
+  - `OriginalImages`: Dictionary mapping page numbers to original images (byte arrays)
+  - `ResultImages`: Dictionary mapping page numbers to result images (byte arrays)
+
+---
+
+### 2. Get Results
+
+#### Method
+- **HTTP Method:** GET
+- **Endpoint:** `/results`
+
+#### Request
+- **Request Object: `GetDocumentPagesRequest`**
+  - `DocumentId`: Unique identifier for the document (String)
+  
+#### Example Request
+```csharp
+var request = new HttpRequestMessage(HttpMethod.Get, "/results");
+request.Content = new StringContent(JsonConvert.SerializeObject(new GetDocumentPagesRequest("some-document-id")), Encoding.UTF8, "application/json");
+```
+
+#### Response
+- **Response Object: `GetDocumentPagesResponse`**
+  - `DocumentId`: Unique identifier for the document (GUID)
+  - `Url`: URL where the document is stored
+  - `Pages`: Dictionary containing a mapping of page numbers to a nested dictionary with original and result images
 
 #### Console App
 
