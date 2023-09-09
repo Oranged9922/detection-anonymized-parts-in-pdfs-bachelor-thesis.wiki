@@ -59,6 +59,7 @@ request.Content = new StringContent(JsonConvert.SerializeObject(new GetDocumentP
   - `Url`: URL where the document is stored
   - `Pages`: Dictionary containing a mapping of page numbers to a nested dictionary with original and result images
 
+
 ## Console App
 
 - **How to Run**
